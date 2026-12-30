@@ -1,0 +1,36 @@
+{
+  "_meta": {
+    "name": "Nederlands"
+  },
+  "screen": {
+    "choose_page": "Kies een pagina",
+    "no_code": "Stel een code in",
+    "enter": "Voer de code in",
+    "tap": "Tik om de code in te voeren",
+    "wrong": "Verkeerde code",
+    "opened": "Geopend",
+    "failed": "Niet geopend",
+    "blocked": "Probeer opnieuw over {n} s",
+    "no_helper_code": "Geen code uit Home Assistant"
+  },
+  "app": {
+    "name": "Page Lock",
+    "summary": "Een toetsenbord op het scherm: de juiste code opent een gekozen displaypagina.",
+    "tile_name": "Page Lock",
+    "tile_example": "Voer de code in om de pagina te openen",
+    "card_name": "Page Lock",
+    "page": "Pagina",
+    "page_hint": "Naam of ID van de doelpagina die wordt geopend na het invoeren van de juiste code.",
+    "code": "Code",
+    "code_hint": "4 tot 8 cijfers. Het scherm controleert de code, dus deze wordt op het scherm opgeslagen: gebruik dit voor het gemak, niet als je enige slot.",
+    "code_entity": "Code uit een helper",
+    "code_entity_hint": "In plaats van de code hierboven: een input_text- of text-entiteit waarvan de status de code is (4 tot 16 cijfers). Een nieuwe code geldt binnen enkele seconden, zonder opnieuw te bouwen. De code staat in platte tekst in de geschiedenis van Home Assistant: sluit de helper uit van de recorder.",
+    "auto_check": "Code automatisch controleren",
+    "auto_check_hint": "Aan: de code wordt gecontroleerd zodra het laatste cijfer is ingetoetst. Aus/Uit: alleen de vinkjesknop controleert deze, zodat het toetsenbord nooit verraadt hoe lang de code is.",
+    "attempts": "Foute pogingen",
+    "attempts_hint": "Na dit aantal foute codes achter elkaar wacht het toetsenbord voordat er een nieuwe poging mogelijk is.",
+    "wait": "Wachttijd na foute pogingen",
+    "wait_hint": "Hoe lang het toetsenbord wacht, in seconden."
+  }
+}
+
