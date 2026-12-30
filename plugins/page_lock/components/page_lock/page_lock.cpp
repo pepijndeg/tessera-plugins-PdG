@@ -1,5 +1,7 @@
 #include "page_lock.h"
 
+#include <utility>
+
 #include "esphome/core/hal.h"
 #include "esphome/core/log.h"
 
@@ -134,6 +136,15 @@ PinCard::PinCard(PageLock &owner, PageLockConfig config)
   clear_input();
 }
 
+std::string PinCard::active_code_() const {
+  // Zolang code_entity niet aan de Tessera entity-cache is gekoppeld,
+  // gebruiken we de statische code als fallback.
+  if (!config_.code.empty()) {
+    return config_.code;
+  }
+  return {};
+}
+
 void PinCard::clear_input() {
   std::memset(typed_, 0, sizeof(typed_));
   typed_len_ = 0;
@@ -175,7 +186,13 @@ bool PinCard::submit() {
     return false;
   }
 
-  const bool valid = owner_.verify_code(config_, typed_, typed_len_);
+  PageLockConfig effective_config = config_;
+  const std::string active = active_code_();
+  if (!active.empty()) {
+    effective_config.code = active;
+  }
+
+  const bool valid = owner_.verify_code(effective_config, typed_, typed_len_);
   clear_input();
 
   if (!valid) {
